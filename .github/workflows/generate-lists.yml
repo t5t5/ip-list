@@ -21,6 +21,13 @@ jobs:
         run: |
           mkdir -p mikrotik
           python scripts/generate_lists__iplist_json.py --service "lostfilm.tv" --type ip4 --out "mikrotik/list_lostfilm.rsc"
+          python generate_lists__iplist_json.py --service "youtube.com" --type cidr4 --out "mikrotik/list_youtube.rsc"
+          python generate_lists__iplist_json.py --service "nnmclub.to" --type ip4 --out "mikrotik/list_nnmclub.rsc"
+          python generate_lists__iplist_json.py --service "rutracker.org" --type ip4 --out "mikrotik/list_rutracker.rsc"
+          python generate_lists__iplist_json.py --service "telegram.org" --type cidr4 --out "mikrotik/list_telegram.rsc"
+          python generate_lists__iplist_json.py --service "whatsapp.com" --type cidr4 --out "mikrotik/list_whatsapp.rsc"
+          python generate_lists__iplist_json.py --service "instagram.com" --type cidr4 --out "mikrotik/list_instagram.rsc"
+          python generate_lists__iplist_json.py --service "ru-board.com" --type domains --out "mikrotik/list_ruboard.rsc" --list "ruboard_addrlist"
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
